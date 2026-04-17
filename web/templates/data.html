@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h1 style="margin-bottom: 0.5rem;">Student Records</h1>
+            <p style="color: #94a3b8; margin: 0;">Showing all enrolled students and their academic standing.</p>
+        </div>
+        <a href="/add" class="btn">+ Add New</a>
+    </div>
+
+    {% if data %}
+    <table class="card" style="padding: 1rem;">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Teacher</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Attendance</th>
+                <th>Activeness</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td style="color: #6366f1; font-weight: 600;">#{{ row['ID'] }}</td>
+                <td style="font-weight: 500;">{{ row['Name'] }}</td>
+                <td style="color: #94a3b8;">{{ row['Teacher'] }}</td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="--progress: {{ row['Marks'] }}%;"></div>
+                        </div>
+                        <span>{{ row['Marks'] }}</span>
+                    </div>
+                </td>
+                <td>
+                    {% set g = row['Grade'] %}
+                    <span class="grade-badge" style="--grade-color: {% if g == 'A' %}#22c55e{% elif g == 'B' %}#818cf8{% elif g == 'C' %}#eab308{% elif g == 'D' %}#f97316{% else %}#ef4444{% endif %};">
+                        {{ row['Grade'] }}
+                    </span>
+                </td>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="progress-bar-container" style="width: 60px; background: rgba(34, 197, 94, 0.1);">
+                            <div class="progress-bar" style="--progress: {{ row['Attendance'] }}%; background: #22c55e;"></div>
+                        </div>
+                        <span style="font-size: 0.875rem;">{{ row['Attendance'] }}%</span>
+                    </div>
+                </td>
+                <td>
+                    {% set act = row['Activeness']|int %}
+                    <span class="grade-badge" style="--grade-color: {% if act >= 8 %}#8b5cf6{% elif act >= 5 %}#3b82f6{% else %}#64748b{% endif %}; border-radius: 4px;">
+                        {{ act }}/10
+                    </span>
+                </td>
+                <td>
+                    <a href="/edit/{{ row['ID'] }}" class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: rgba(255,255,255,0.1); color: var(--text);">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align: center; padding: 4rem 0;">
+        <span style="font-size: 4rem; display: block; margin-bottom: 1rem;">📭</span>
+        <p style="color: #94a3b8;">No student records found. Start by adding one!</p>
+        <a href="/add" class="btn" style="margin-top: 1rem;">+ Add Your First Student</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

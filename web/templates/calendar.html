@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 style="margin-bottom: 0.5rem;">Academic Calendar</h1>
+            <p style="color: #94a3b8; margin: 0;">April 2026</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn" style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem;">&lt;</button>
+            <button class="btn" style="background: rgba(255,255,255,0.1); padding: 0.5rem 1rem;">&gt;</button>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden;">
+        <!-- Days of week -->
+        {% for day in ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] %}
+        <div style="background: rgba(15, 23, 42, 0.9); padding: 1rem; text-align: center; font-weight: 600; color: #94a3b8; font-size: 0.875rem; text-transform: uppercase;">
+            {{ day }}
+        </div>
+        {% endfor %}
+
+        <!-- Empty days for start of month -->
+        {% for _ in range(3) %}
+        <div style="background: rgba(30, 41, 59, 0.4); padding: 1rem; min-height: 100px;"></div>
+        {% endfor %}
+
+        <!-- Days of month -->
+        {% for i in range(1, 31) %}
+        <div style="background: {% if i == 17 %}rgba(99, 102, 241, 0.15){% else %}rgba(30, 41, 59, 0.7){% endif %}; padding: 1rem; min-height: 100px; transition: background 0.3s; position: relative;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='{% if i == 17 %}rgba(99, 102, 241, 0.15){% else %}rgba(30, 41, 59, 0.7){% endif %}'">
+            <span style="font-weight: 600; color: {% if i == 17 %}var(--primary){% else %}var(--text){% endif %};">{{ i }}</span>
+            
+            {% if i == 12 %}
+            <div style="margin-top: 0.5rem; background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                Midterm Exams
+            </div>
+            {% endif %}
+            
+            {% if i == 17 %}
+            <div style="margin-top: 0.5rem; background: rgba(99, 102, 241, 0.2); color: #818cf8; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                Today
+            </div>
+            {% endif %}
+            
+            {% if i == 24 %}
+            <div style="margin-top: 0.5rem; background: rgba(34, 197, 94, 0.2); color: #22c55e; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                Parent-Teacher Meet
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <!-- Empty days for end of month -->
+        {% for _ in range(2) %}
+        <div style="background: rgba(30, 41, 59, 0.4); padding: 1rem; min-height: 100px;"></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

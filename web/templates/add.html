@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem;">
+    <!-- Single Student Form -->
+    <div class="card">
+        <h1>Add New Student</h1>
+        <p style="color: #94a3b8; margin-bottom: 2rem;">Manually enter student details to update the records.</p>
+        
+        <form action="/add" method="POST">
+            <div class="form-group">
+                <label for="id">Student ID</label>
+                <input type="number" id="id" name="id" placeholder="e.g. 104" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Priyanshi Singh" required>
+            </div>
+            <div class="form-group">
+                <label for="marks">Total Marks</label>
+                <input type="number" id="marks" name="marks" placeholder="0-100" min="0" max="100" required>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <div class="form-group" style="flex: 1;">
+                    <label for="attendance">Attendance %</label>
+                    <input type="number" id="attendance" name="attendance" placeholder="0-100" min="0" max="100" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label for="activeness">Activeness (1-10)</label>
+                    <input type="number" id="activeness" name="activeness" placeholder="1-10" min="1" max="10" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="teacher">Assigned Teacher</label>
+                <input type="text" id="teacher" name="teacher" placeholder="Enter Teacher Name" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Add Student Record</button>
+        </form>
+    </div>
+
+    <!-- CSV Upload Card -->
+    <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+        <h1>Bulk Upload</h1>
+        <p style="color: #94a3b8; margin-bottom: 2rem;">Upload a CSV file to add multiple students at once. Ensure the CSV has headers: <code>ID,Name,Marks</code></p>
+        
+        <form action="/add" method="POST" enctype="multipart/form-data">
+            <div style="border: 2px dashed rgba(255,255,255,0.1); border-radius: 16px; padding: 3rem; text-align: center; margin-bottom: 2rem; transition: border-color 0.3s;" onmouseover="this.style.borderColor='#6366f1'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)'">
+                <input type="file" id="file" name="file" accept=".csv" style="display: none;" onchange="document.getElementById('file-label').innerText = this.files[0].name">
+                <label for="file" id="file-label" style="cursor: pointer; display: block;">
+                    <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">📁</span>
+                    Click to select CSV file
+                </label>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; background: rgba(255,255,255,0.1);">Upload CSV Data</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

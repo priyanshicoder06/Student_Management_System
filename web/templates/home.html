@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1 style="margin-bottom: 0.5rem;">ERP Dashboard</h1>
+    <p style="color: #94a3b8; font-size: 1.1rem; margin-top: 0;">Overview of student performance, attendance, and engagement metrics.</p>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <span class="stat-label">Total Enrollment</span>
+        <span class="stat-value">{{ total }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Class Average</span>
+        <span class="stat-value" style="color: #818cf8;">{{ avg_marks }}%</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Overall Attendance</span>
+        <span class="stat-value" style="color: #22c55e;">{{ avg_att }}%</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Avg Activeness</span>
+        <span class="stat-value" style="color: #f59e0b;">{{ avg_act }}/10</span>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <h3>Quick Actions</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+        <a href="/add" class="btn">+ New Admission</a>
+        <a href="/data" class="btn" style="background: rgba(255, 255, 255, 0.1);">View Roster</a>
+        <a href="/calendar" class="btn" style="background: rgba(255, 255, 255, 0.1);">Schedule</a>
+    </div>
+</div>
+{% endblock %}
